@@ -38,6 +38,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   hidden, since Muckidrive is not a shop; hidden modules stay reachable via URL and search, access is still
   controlled by the user permissions
 
+### Removed
+- Settings module *Basic information* (`sw-settings-basic-information`, route
+  `sw.settings.basic.information.index`) including the captcha selection and `captchaService`. The quick link
+  in the sales channel detail page is gone, and the reply-to help text in the flow builder mail action no
+  longer links to it
+
 ### Fixed
 - The Jest environment works again: `test/_setup/prepare_environment.js` no longer imports stores of removed
   shop modules (category, order, product, shipping, payment, promotion), which had broken every spec

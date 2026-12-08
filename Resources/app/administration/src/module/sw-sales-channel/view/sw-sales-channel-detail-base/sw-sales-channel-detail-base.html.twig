@@ -503,22 +503,6 @@
             error-code="SHOPWARE_INVALID_IP_CIDR"
         />
         {% endblock %}
-
-        {% block sw_sales_channel_detail_base_settings_link %}
-        <div class="sw-sales-channel-detail-base__settings-link">
-            <router-link
-                v-if="acl.can('sales_channel.editor')"
-                :to="{ name: 'sw.settings.basic.information.index'}"
-                class="sw-card__quick-link"
-            >
-                {{ $tc('sw-sales-channel.detail.basicinformationLink') }}
-                <mt-icon
-                    name="regular-long-arrow-right"
-                    size="16px"
-                />
-            </router-link>
-        </div>
-        {% endblock %}
     </mt-card>
     {% endblock %}
 

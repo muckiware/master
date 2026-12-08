@@ -608,23 +608,6 @@ describe('module/sw-flow/component/sw-flow-mail-send-modal', () => {
         expect(wrapper.vm.replyToError).toBeNull();
     });
 
-    it('should build help text for use different reply-to address switch', async () => {
-        const wrapper = await createWrapper();
-        await flushPromises();
-
-        wrapper.vm.$tc = jest.fn();
-        wrapper.vm.$router = {
-            resolve: jest.fn(() => {
-                return { href: 'bar' };
-            }),
-        };
-        wrapper.vm.buildReplyToTooltip('foo');
-
-        expect(wrapper.vm.$tc).toHaveBeenCalledWith('foo', 0, {
-            settingsLink: 'bar',
-        });
-    });
-
     it('should be able to close modal', async () => {
         const wrapper = await createWrapper();
 

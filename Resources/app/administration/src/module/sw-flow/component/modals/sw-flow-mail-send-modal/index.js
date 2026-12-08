@@ -534,16 +534,5 @@ export default {
                     this.replyTo = '';
             }
         },
-
-        buildReplyToTooltip(snippet) {
-            const route = { name: 'sw.settings.basic.information.index' };
-            const routeData = this.$router.resolve(route);
-
-            const data = {
-                settingsLink: routeData.href,
-            };
-
-            return this.$tc(snippet, 0, data);
-        },
     },
 };
