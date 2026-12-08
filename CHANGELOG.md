@@ -31,14 +31,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unit tests for the administration interface settings, the main menu filter and the frontends block
 
 ### Changed
+- The admin migrations are registered with `MigrationDirectoryCompilerPass` from `muckiware/core`;
+  `Muckiware\Master\DependencyInjection\AdministrationMigrationCompilerPass` was removed. Requires a
+  `muckiware/core` version that ships `MigrationDirectoryCompilerPass`
 - By default (as long as nothing has been saved) the *Content* main menu entry and the *Frontends* block are
   hidden, since Muckidrive is not a shop; hidden modules stay reachable via URL and search, access is still
   controlled by the user permissions
+
+### Removed
+- Settings module *Basic information* (`sw-settings-basic-information`, route
+  `sw.settings.basic.information.index`) including the captcha selection and `captchaService`. The quick link
+  in the sales channel detail page is gone, and the reply-to help text in the flow builder mail action no
+  longer links to it
 
 ### Fixed
 - The Jest environment works again: `test/_setup/prepare_environment.js` no longer imports stores of removed
   shop modules (category, order, product, shipping, payment, promotion), which had broken every spec
 - `.jestcache/` is ignored by git
+- `/api/_systeminfo/config` and `/api/_systeminfo/version` work again on Shopware 6.7.17: `SystemInfoController`
+  uses the moved `Shopware\Core\Framework\App\Url\AppUrlVerifier` (`verifyForAdministration()`) and
+  `ActiveAppsLoader::hasRegisteredApps()`, like Shopware's `InfoController`. The config additionally returns
+  `settings.appUrlStatusCode`. Before, the controller was silently removed from the container.
 
 ## [0.0.1.3] - 2026-11-11
 
