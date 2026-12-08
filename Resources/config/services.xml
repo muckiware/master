@@ -102,12 +102,13 @@
             <argument type="service" id="parameter_bag"/>
             <argument type="service" id="kernel" />
             <argument type="service" id="Doctrine\DBAL\Connection"/>
-            <argument type="service" id="Shopware\Core\Maintenance\System\Service\AppUrlVerifier"/>
+            <argument type="service" id="Shopware\Core\Framework\App\Url\AppUrlVerifier"/>
             <argument type="service" id="router"/>
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="Muckiware\Master\Framework\Twig\ViteFileAccessorDecorator"/>
             <argument type="service" id="filesystem"/>
             <argument type="service" id="Shopware\Core\Framework\App\ShopId\ShopIdProvider"/>
+            <argument type="service" id="Shopware\Core\Framework\App\ActiveAppsLoader"/>
             <call method="setContainer">
                 <argument type="service" id="service_container"/>
             </call>

@@ -42,6 +42,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The Jest environment works again: `test/_setup/prepare_environment.js` no longer imports stores of removed
   shop modules (category, order, product, shipping, payment, promotion), which had broken every spec
 - `.jestcache/` is ignored by git
+- `/api/_systeminfo/config` and `/api/_systeminfo/version` work again on Shopware 6.7.17: `SystemInfoController`
+  uses the moved `Shopware\Core\Framework\App\Url\AppUrlVerifier` (`verifyForAdministration()`) and
+  `ActiveAppsLoader::hasRegisteredApps()`, like Shopware's `InfoController`. The config additionally returns
+  `settings.appUrlStatusCode`. Before, the controller was silently removed from the container.
 
 ## [0.0.1.3] - 2026-11-11
 
