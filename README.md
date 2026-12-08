@@ -44,10 +44,10 @@ custom/plugins/*         ← project specific plugins (may ship their own admin 
 ### 1. Bundle bootstrap
 
 `Administration::build()` loads the bundle's default config (`Resources/config/services.xml`,
-`routes.xml`, `packages/*.yaml`) and adds `AdministrationMigrationCompilerPass`. The compiler pass adds
-every existing `Migration/V6_x` folder to the matching Shopware migration source
+`routes.xml`, `packages/*.yaml`) and adds `MigrationDirectoryCompilerPass` from `muckiware/core` for
+`Migration/`. The compiler pass adds every existing `Migration/V6_x` folder to the matching Shopware migration source
 (`MigrationSource.core.V6_x`), so the admin migrations run together with the core migrations
-(`bin/console database:migrate --all`).
+(`bin/console system:update:finish` or `bin/console database:migrate core --all`).
 
 `getAdditionalBundles()` registers `PentatrionViteBundle`, which renders the Vite entry points into the
 admin HTML.

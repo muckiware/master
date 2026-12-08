@@ -11,14 +11,13 @@
  */
 namespace Muckiware\Master;
 
+use Muckiware\Core\Framework\DependencyInjection\CompilerPass\MigrationDirectoryCompilerPass;
 use Pentatrion\ViteBundle\PentatrionViteBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\Framework\Parameter\AdditionalBundleParameters;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-
-use Muckiware\Master\DependencyInjection\AdministrationMigrationCompilerPass;
 
 /**
  * @internal
@@ -36,7 +35,11 @@ class Administration extends Bundle
         parent::build($container);
         $this->buildDefaultConfig($container);
 
-        $container->addCompilerPass(new AdministrationMigrationCompilerPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 0);
+        $container->addCompilerPass(
+            new MigrationDirectoryCompilerPass(__DIR__ . '/Migration', 'Muckiware\\Master\\Migration'),
+            PassConfig::TYPE_BEFORE_OPTIMIZATION,
+            0,
+        );
     }
 
     public function getAdditionalBundles(AdditionalBundleParameters $parameters): array

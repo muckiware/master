@@ -31,6 +31,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unit tests for the administration interface settings, the main menu filter and the frontends block
 
 ### Changed
+- The admin migrations are registered with `MigrationDirectoryCompilerPass` from `muckiware/core`;
+  `Muckiware\Master\DependencyInjection\AdministrationMigrationCompilerPass` was removed. Requires a
+  `muckiware/core` version that ships `MigrationDirectoryCompilerPass`
 - By default (as long as nothing has been saved) the *Content* main menu entry and the *Frontends* block are
   hidden, since Muckidrive is not a shop; hidden modules stay reachable via URL and search, access is still
   controlled by the user permissions
