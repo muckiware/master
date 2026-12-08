@@ -8,7 +8,8 @@ import './sw-users-permissions-detailed-permissions-grid.scss';
  * Entities that are registered in the backend but irrelevant for Muckidrive
  * and therefore not offered as detailed permissions.
  */
-const HIDDEN_ENTITIES = [
+// eslint-disable-next-line sw-deprecation-rules/private-feature-declarations
+export const HIDDEN_ENTITIES = [
     'app_payment_method',
     'category',
     'category_tag',

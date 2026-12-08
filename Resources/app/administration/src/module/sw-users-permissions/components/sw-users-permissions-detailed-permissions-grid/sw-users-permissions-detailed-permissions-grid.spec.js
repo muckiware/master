@@ -8,6 +8,7 @@ import path from 'path';
 import { reactive } from 'vue';
 import { mount } from '@vue/test-utils';
 import PrivilegesService from 'src/app/service/privileges.service';
+import { HIDDEN_ENTITIES } from './index';
 
 async function createWrapper({ privilegesMappings = [], rolePrivileges = [], detailedPrivileges = [] } = {}) {
     const privilegesService = new PrivilegesService();
@@ -35,6 +36,8 @@ async function createWrapper({ privilegesMappings = [], rolePrivileges = [], det
 }
 
 let entitySchema;
+
+const visibleEntityNames = () => Object.keys(entitySchema).filter((entityName) => !HIDDEN_ENTITIES.includes(entityName));
 
 describe('src/module/sw-users-permissions/components/sw-users-permissions-detailed-permissions-grid', () => {
     beforeAll(async () => {
@@ -67,10 +70,20 @@ describe('src/module/sw-users-permissions/components/sw-users-permissions-detail
         expect(headerEntries.at(3).text()).toBe('sw-privileges.permissionType.delete');
     });
 
+    it('should not render a row for hidden entities', async () => {
+        const wrapper = await createWrapper();
+
+        HIDDEN_ENTITIES.forEach((entityName) => {
+            const entityRow = wrapper.find(`.sw-users-permissions-detailed-permissions-grid__entry_${entityName}`);
+
+            expect(entityRow.exists()).toBe(false);
+        });
+    });
+
     it('should render a row for each entity with all checkboxes enabled', async () => {
         const wrapper = await createWrapper();
 
-        Object.keys(entitySchema).forEach((entityName) => {
+        visibleEntityNames().forEach((entityName) => {
             const entityRow = wrapper.find(`.sw-users-permissions-detailed-permissions-grid__entry_${entityName}`);
 
             const entityTitle = entityRow.find('.sw-users-permissions-detailed-permissions-grid__title');
@@ -118,7 +131,7 @@ describe('src/module/sw-users-permissions/components/sw-users-permissions-detail
             disabled: true,
         });
 
-        Object.keys(entitySchema).forEach((entityName) => {
+        visibleEntityNames().forEach((entityName) => {
             const entityRow = wrapper.find(`.sw-users-permissions-detailed-permissions-grid__entry_${entityName}`);
 
             const entityReadInput = entityRow.find('.sw-users-permissions-detailed-permissions-grid__role_read input');
