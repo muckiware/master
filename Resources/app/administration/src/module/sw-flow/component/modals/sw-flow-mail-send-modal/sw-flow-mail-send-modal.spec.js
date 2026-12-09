@@ -626,4 +626,29 @@ describe('module/sw-flow/component/sw-flow-mail-send-modal', () => {
         wrapper.vm.onCloseCreateMailTemplateModal();
         expect(wrapper.vm.showCreateMailTemplateModal).toBeFalsy();
     });
+    it('should hide document type select when document_type entity is not available', async () => {
+        const hasSpy = jest.spyOn(Shopware.EntityDefinition, 'has').mockImplementation((entity) => entity !== 'document_type');
+
+        const wrapper = await createWrapper();
+        await flushPromises();
+
+        expect(wrapper.vm.hasDocumentTypes).toBe(false);
+        expect(wrapper.vm.documentTypeRepository).toBeNull();
+        expect(wrapper.find('.sw-flow-mail-send-modal__document-types').exists()).toBe(false);
+        expect(wrapper.find('.sw-flow-mail-send-modal__document_warning').exists()).toBe(false);
+
+        hasSpy.mockRestore();
+    });
+
+    it('should show document type select when document_type entity is available', async () => {
+        const hasSpy = jest.spyOn(Shopware.EntityDefinition, 'has').mockImplementation(() => true);
+
+        const wrapper = await createWrapper();
+        await flushPromises();
+
+        expect(wrapper.vm.hasDocumentTypes).toBe(true);
+        expect(wrapper.find('.sw-flow-mail-send-modal__document-types').exists()).toBe(true);
+
+        hasSpy.mockRestore();
+    });
 });
