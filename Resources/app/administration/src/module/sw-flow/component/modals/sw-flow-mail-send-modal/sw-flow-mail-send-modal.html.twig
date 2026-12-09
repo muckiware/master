@@ -179,6 +179,7 @@
 
     {% block sw_flow_mail_send_modal_document_types %}
     <sw-entity-multi-id-select
+        v-if="hasDocumentTypes"
         v-model:value="documentTypeIds"
         name="sw-field--documentTypeIds"
         :repository="documentTypeRepository"
@@ -199,6 +200,7 @@
 
     {% block sw_flow_mail_send_modal_document_warning %}
     <mt-banner
+        v-if="hasDocumentTypes"
         class="sw-flow-mail-send-modal__document_warning"
         variant="info"
     >

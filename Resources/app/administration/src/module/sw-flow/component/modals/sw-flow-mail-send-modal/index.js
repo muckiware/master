@@ -58,7 +58,16 @@ export default {
             return criteria;
         },
 
+        hasDocumentTypes() {
+            // `document_type` is a Checkout entity, which is not loaded in Muckidrive
+            return Shopware.EntityDefinition.has('document_type');
+        },
+
         documentTypeRepository() {
+            if (!this.hasDocumentTypes) {
+                return null;
+            }
+
             return this.repositoryFactory.create('document_type');
         },
 
