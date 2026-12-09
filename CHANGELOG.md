@@ -39,6 +39,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   controlled by the user permissions
 
 ### Removed
+- The release workflow no longer triggers the MuckiSafe image build (`muckidrive-master-release` dispatch); the
+  `MUCKISAFE_DISPATCH_TOKEN` secret is no longer used
 - Settings module *Basic information* (`sw-settings-basic-information`, route
   `sw.settings.basic.information.index`) including the captcha selection and `captchaService`. The quick link
   in the sales channel detail page is gone, and the reply-to help text in the flow builder mail action no
