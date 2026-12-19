@@ -95,35 +95,12 @@ export default function createCustomFieldService() {
         },
     };
 
+    // Muckidrive is not a shop: only non-commerce entities can be assigned to custom field sets.
+    // Plugins can register further entities via addEntityName().
     const $entityNameStore = [
-        'category',
-        'product',
-        'product_manufacturer',
-        'customer',
-        'customer_address',
-        'order',
-        'sales_channel',
         'media',
-        'landing_page',
-        'promotion',
-        'product_stream',
-        'property_group',
-        'property_group_option',
-        'product_review',
-        'country',
-        'currency',
-        'customer_group',
-        'delivery_time',
-        'document_base_config',
         'language',
-        'number_range',
-        'payment_method',
         'rule',
-        'salutation',
-        'shipping_method',
-        'tax',
-        'unit',
-        'newsletter_recipient',
     ];
 
     return {
